@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuickFitness - Rutinas de 5 Minutos</title>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <!-- Navegación -->
+    <nav id="navbar" style="display: none">
+      <div class="nav-content">
+        <div class="nav-logo">
+          <span>⚡</span>
+          <span>QuickFitness</span>
+        </div>
+
+        <div class="nav-user" id="nav-user" style="display: none">
+          <div class="user-info">
+            <div class="user-name" id="user-name">Usuario</div>
+          </div>
+          <button class="btn btn-accent" id="btn-logout">Cerrar Sesión</button>
+        </div>
+
+        <div class="nav-guest" id="nav-guest" style="display: flex">
+          <span style="color: white">Sesión como invitado</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Contenedor principal -->
+    <div class="container">
+      <!-- VISTA: Autenticación -->
+      <div id="auth" class="view">
+        <div class="auth-container">
+          <div class="auth-header">
+            <h1>QuickFitness</h1>
+            <p>Rutinas rápidas en 5 minutos</p>
+          </div>
+
+          <h2 style="margin-bottom: 20px; text-align: center">
+            Iniciar Sesión
+          </h2>
+          <form id="login-form">
+            <div class="form-group">
+              <label for="login-email">Email</label>
+              <input
+                type="email"
+                id="login-email"
+                placeholder="tu@email.com"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="login-password">Contraseña</label>
+              <input
+                type="password"
+                id="login-password"
+                placeholder="Contraseña"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">
+              Iniciar Sesión
+            </button>
+          </form>
+
+          <div style="text-align: center; margin: 20px 0">
+            <p style="margin-bottom: 15px; color: var(--text-light)">
+              o accede como
+            </p>
+            <button
+              type="button"
+              class="btn btn-secondary btn-block"
+              id="btn-guest-login"
+            >
+              🌐 Iniciar como Invitado
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VISTA: Menú Principal -->
+      <div id="menu" class="view hidden">
+        <div class="menu-header">
+          <h1>⚡ QuickFitness</h1>
+          <p>Elige cómo quieres entrenar hoy</p>
+        </div>
+
+        <div id="routines-container"></div>
+
+        <div class="controls">
+          <button class="btn btn-primary btn-block" id="btn-back-from-routines">
+            ← Salir
+          </button>
+        </div>
+      </div>
+
+      <!-- VISTA: Seleccionar Objetivo -->
+      <div id="goals" class="view hidden">
+        <div class="section-header">
+          <h2>Elige tu Objetivo</h2>
+          <p>Selecciona lo que deseas lograr hoy</p>
+        </div>
+
+        <div id="goals-container"></div>
+
+        <div class="controls">
+          <button class="btn btn-primary btn-block" id="btn-back-from-goals">
+            ← Volver
+          </button>
+        </div>
+      </div>
+
+      <!-- VISTA: Seleccionar Rutina -->
+      <div id="workouts" class="view hidden">
+        <div class="section-header">
+          <h2>Rutinas Disponibles</h2>
+          <p>Elige la rutina que deseas realizar</p>
+        </div>
+
+        <div id="workouts-container"></div>
+
+        <div class="controls">
+          <button class="btn btn-primary btn-block" id="btn-back-from-workouts">
+            ← Volver
+          </button>
+        </div>
+      </div>
+
+      <!-- VISTA: Ejecutar Ejercicio -->
+      <div id="workout" class="view hidden">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+          "
+        >
+          <h2 style="margin: 0">Rutina en Progreso</h2>
+          <button
+            class="btn btn-secondary btn-small"
+            id="btn-back-from-exercise"
+          >
+            ⏹️ Cancelar
+          </button>
+        </div>
+
+        <div id="exercise-display"></div>
+      </div>
+
+      <!-- VISTA: Rutina Completada -->
+      <div id="completion" class="view hidden">
+        <div id="completion-display"></div>
+      </div>
+
+      <!-- VISTA: Estadísticas -->
+      <div id="stats" class="view hidden">
+        <div class="section-header">
+          <h2>Mis Estadísticas</h2>
+        </div>
+
+        <div id="stats-display"></div>
+
+        <div class="controls">
+          <button class="btn btn-primary btn-block" id="btn-back-to-menu">
+            ← Volver
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/ui-manager.js"></script>
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>
